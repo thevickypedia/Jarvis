@@ -11,7 +11,6 @@ PyChromecast==2.3.0  # Do not upgrade, as googlehomepush module relies on this v
 pyhtcc==0.1.57
 pyicloud==2.4.1  # Do not upgrade, as this upgrades protobuf to 7.* and causes conflict with PyChromecast
 pywebostv==0.8.9
-robin-stocks==3.4.0
 sounddevice==0.5.5
 SpeechRecognition==3.16.1
 speedtest-cli==2.1.3

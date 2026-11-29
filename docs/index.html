@@ -76,7 +76,7 @@
 <p class="admonition-title">Warning</p>
 <ul class="simple">
 <li><p>Unlike other pypi packages, <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">jarvis-ironman</span></code> will only download the package.</p></li>
-<li><p>Running <code class="docutils literal notranslate"><span class="pre">jarvis</span> <span class="pre">install</span></code> is what actually installs all the dependent packages.</p></li>
+<li><p>Running <code class="docutils literal notranslate"><span class="pre">jarvis</span> <span class="pre">install</span></code> is what actually installs all the dependencies.</p></li>
 </ul>
 </div>
 <dl class="py function">
@@ -1171,13 +1171,8 @@
 
 <dl class="py function">
 <dt class="sig sig-object py" id="jarvis.api.background_task.bot.init">
-<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">jarvis.api.background_task.bot.</span></span><span class="sig-name descname"><span class="pre">init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_webhook_attempts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#jarvis.api.background_task.bot.init" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">jarvis.api.background_task.bot.</span></span><span class="sig-name descname"><span class="pre">init</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#jarvis.api.background_task.bot.init" title="Link to this definition">¶</a></dt>
 <dd><p>Initialize telegram API and decide to choose webhook vs long polling.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>max_webhook_attempts</strong> – Maximum number of attempts to try webhook connection before starting long polling.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py function">
@@ -4529,20 +4524,6 @@
 <p>Number of threads per core: <a class="reference external" href="https://psutil.readthedocs.io/en/latest/#psutil.cpu_count">https://psutil.readthedocs.io/en/latest/#psutil.cpu_count</a></p>
 </dd></dl>
 
-<dl class="py function">
-<dt class="sig sig-object py" id="jarvis.executors.internet.get_tunnel">
-<span class="sig-prename descclassname"><span class="pre">jarvis.executors.internet.</span></span><span class="sig-name descname"><span class="pre">get_tunnel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">log</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#jarvis.executors.internet.get_tunnel" title="Link to this definition">¶</a></dt>
-<dd><p>Checks for any active public URL tunneled using Ngrok.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Ngrok public URL.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 <section id="module-jarvis.executors.ios_functions">
 <span id="ios-functions"></span><h1>iOS Functions<a class="headerlink" href="#module-jarvis.executors.ios_functions" title="Link to this heading">¶</a></h1>
@@ -4657,6 +4638,26 @@
 </dl>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="jarvis.executors.lights.map_lights_by_location">
+<span class="sig-prename descclassname"><span class="pre">jarvis.executors.lights.</span></span><span class="sig-name descname"><span class="pre">map_lights_by_location</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lights_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">locations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#jarvis.executors.lights.map_lights_by_location" title="Link to this definition">¶</a></dt>
+<dd><p>Resolve IP addresses of the chosen location and create a mapping of light location and the list of IP addresses.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lights_map</strong> – Source data for all lights in smart devices YAML file.</p></li>
+<li><p><strong>locations</strong> – List of locations to resolve IP addresses from.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Returns a dictionary of key-value pairs with location as key and list of IP addresses as value.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Dict[str, List[str]]</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">
@@ -5282,6 +5283,12 @@
 <section id="module-jarvis.executors.process_map">
 <span id="process-map"></span><h1>Process Map<a class="headerlink" href="#module-jarvis.executors.process_map" title="Link to this heading">¶</a></h1>
 <dl class="py function">
+<dt class="sig sig-object py" id="jarvis.executors.process_map.background_task">
+<span class="sig-prename descclassname"><span class="pre">jarvis.executors.process_map.</span></span><span class="sig-name descname"><span class="pre">background_task</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">NoReturn</span></span></span><a class="headerlink" href="#jarvis.executors.process_map.background_task" title="Link to this definition">¶</a></dt>
+<dd><p>Runs background tasks in a separate process.</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="jarvis.executors.process_map.assert_process_names">
 <span class="sig-prename descclassname"><span class="pre">jarvis.executors.process_map.</span></span><span class="sig-name descname"><span class="pre">assert_process_names</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">NoReturn</span></span></span><a class="headerlink" href="#jarvis.executors.process_map.assert_process_names" title="Link to this definition">¶</a></dt>
 <dd><p>Assert process names with actual function names.</p>
@@ -5779,37 +5786,9 @@
 <section id="module-jarvis.executors.telegram">
 <span id="telegram"></span><h1>Telegram<a class="headerlink" href="#module-jarvis.executors.telegram" title="Link to this heading">¶</a></h1>
 <dl class="py function">
-<dt class="sig sig-object py" id="jarvis.executors.telegram.get_webhook_origin">
-<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">jarvis.executors.telegram.</span></span><span class="sig-name descname"><span class="pre">get_webhook_origin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">retry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#jarvis.executors.telegram.get_webhook_origin" title="Link to this definition">¶</a></dt>
-<dd><p>Get the telegram bot webhook origin.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>retry</strong> – Number of retry attempts to get public URL.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Public URL where the telegram webhook is hosted.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
 <dt class="sig sig-object py" id="jarvis.executors.telegram.telegram_api">
-<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">jarvis.executors.telegram.</span></span><span class="sig-name descname"><span class="pre">telegram_api</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">webhook_trials</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#jarvis.executors.telegram.telegram_api" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">jarvis.executors.telegram.</span></span><span class="sig-name descname"><span class="pre">telegram_api</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#jarvis.executors.telegram.telegram_api" title="Link to this definition">¶</a></dt>
 <dd><p>Initiates polling for new messages.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>webhook_trials</strong> – Number of retry attempts to get the public URL for Jarvis (if hosted via Ngrok)</p>
-</dd>
-</dl>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">webhook_trials</span></code> is set to 3 when polling fails (which is already a fallback for webhook retries)</p></li>
-</ul>
-</div>
 <dl class="simple">
 <dt>Handles:</dt><dd><ul class="simple">
 <li><p>BotWebhookConflict: When there’s a broken webhook set already.</p></li>
@@ -6216,62 +6195,6 @@
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Classes</span>
 </pre></div>
 </div>
-<dl class="py class">
-<dt class="sig sig-object py" id="jarvis.modules.models.classes.VehicleConnection">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">jarvis.modules.models.classes.</span></span><span class="sig-name descname"><span class="pre">VehicleConnection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">vin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expiration</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">control</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Vehicle</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">refresh_token</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">UUID</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#jarvis.modules.models.classes.VehicleConnection" title="Link to this definition">¶</a></dt>
-<dd><p>Wrapper to create and store vehicle connection.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">VehicleConnection</span>
-</pre></div>
-</div>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="jarvis.modules.models.classes.VehicleConnection.vin">
-<span class="sig-name descname"><span class="pre">vin</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#jarvis.modules.models.classes.VehicleConnection.vin" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="jarvis.modules.models.classes.VehicleConnection.device_id">
-<span class="sig-name descname"><span class="pre">device_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#jarvis.modules.models.classes.VehicleConnection.device_id" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="jarvis.modules.models.classes.VehicleConnection.expiration">
-<span class="sig-name descname"><span class="pre">expiration</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#jarvis.modules.models.classes.VehicleConnection.expiration" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="jarvis.modules.models.classes.VehicleConnection.control">
-<span class="sig-name descname"><span class="pre">control</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Vehicle</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#jarvis.modules.models.classes.VehicleConnection.control" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="jarvis.modules.models.classes.VehicleConnection.refresh_token">
-<span class="sig-name descname"><span class="pre">refresh_token</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">UUID</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#jarvis.modules.models.classes.VehicleConnection.refresh_token" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="jarvis.modules.models.classes.VehicleConnection.Config">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Config</span></span><a class="headerlink" href="#jarvis.modules.models.classes.VehicleConnection.Config" title="Link to this definition">¶</a></dt>
-<dd><p>Config to allow arbitrary types.</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="jarvis.modules.models.classes.VehicleConnection.Config.arbitrary_types_allowed">
-<span class="sig-name descname"><span class="pre">arbitrary_types_allowed</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#jarvis.modules.models.classes.VehicleConnection.Config.arbitrary_types_allowed" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="jarvis.modules.models.classes.VehicleConnection._abc_impl">
-<span class="sig-name descname"><span class="pre">_abc_impl</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;_abc._abc_data</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#jarvis.modules.models.classes.VehicleConnection._abc_impl" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="jarvis.modules.models.classes.VehicleConnection.model_config">
-<span class="sig-name descname"><span class="pre">model_config</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'arbitrary_types_allowed':</span> <span class="pre">True}</span></span><a class="headerlink" href="#jarvis.modules.models.classes.VehicleConnection.model_config" title="Link to this definition">¶</a></dt>
-<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
-</dd></dl>
-
-</dd></dl>
-
 <dl class="py function">
 <dt class="sig sig-object py" id="jarvis.modules.models.classes.env_vault_loader">
 <span class="sig-prename descclassname"><span class="pre">jarvis.modules.models.classes.</span></span><span class="sig-name descname"><span class="pre">env_vault_loader</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig" title="jarvis.modules.models.classes.EnvConfig"><span class="pre">EnvConfig</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#jarvis.modules.models.classes.env_vault_loader" title="Link to this definition">¶</a></dt>
@@ -6477,53 +6400,161 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">.env</s
 <dl class="py class">
 <dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">jarvis.modules.models.classes.</span></span><span class="sig-name descname"><span class="pre">EnvConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pydantic.BaseSettings</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig" title="Link to this definition">¶</a></dt>
-<dd><p>Configure all env vars and validate using <code class="docutils literal notranslate"><span class="pre">pydantic</span></code> to share across modules.</p>
+<dd><p>Configures all the env vars and validate using <code class="docutils literal notranslate"><span class="pre">pydantic</span></code> to share across modules.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">EnvConfig</span>
 </pre></div>
 </div>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.distance_unit">
-<span class="sig-name descname"><span class="pre">distance_unit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#jarvis.modules.models.enums.DistanceUnits" title="jarvis.modules.models.enums.DistanceUnits"><span class="pre">DistanceUnits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.distance_unit" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">distance_unit</span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.distance_unit" title="Link to this definition">¶</a></dt>
+<dd><p>Unit in which speed/distance should be measured. Defaults to <cite>miles</cite></p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#jarvis.modules.models.enums.DistanceUnits" title="jarvis.modules.models.enums.DistanceUnits">jarvis.modules.models.enums.DistanceUnits</a> | None</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.temperature_unit">
-<span class="sig-name descname"><span class="pre">temperature_unit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#jarvis.modules.models.enums.TemperatureUnits" title="jarvis.modules.models.enums.TemperatureUnits"><span class="pre">TemperatureUnits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.temperature_unit" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">temperature_unit</span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.temperature_unit" title="Link to this definition">¶</a></dt>
+<dd><p>Unit in which temperature should be measured. Defaults to <cite>fahrenheit</cite></p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#jarvis.modules.models.enums.TemperatureUnits" title="jarvis.modules.models.enums.TemperatureUnits">jarvis.modules.models.enums.TemperatureUnits</a> | None</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.home">
-<span class="sig-name descname"><span class="pre">home</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">Path</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">PathType</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">path_type</span></span><span class="o"><span class="pre">=</span></span><span class="pre">dir</span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.home" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">home</span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.home" title="Link to this definition">¶</a></dt>
+<dd><p>Home directory path.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Annotated[pathlib.Path, pydantic.types.PathType(path_type=dir)]</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.volume">
-<span class="sig-name descname"><span class="pre">volume</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.volume" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">volume</span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.volume" title="Link to this definition">¶</a></dt>
+<dd><p>Default volume for the Jarivs’ voice. - Defaults to <cite>50</cite></p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Annotated[int, annotated_types.Gt(gt=0)]</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.root_user">
-<span class="sig-name descname"><span class="pre">root_user</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.root_user" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">root_user</span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.root_user" title="Link to this definition">¶</a></dt>
+<dd><p>Current username.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.root_password">
-<span class="sig-name descname"><span class="pre">root_password</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.root_password" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">root_password</span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.root_password" title="Link to this definition">¶</a></dt>
+<dd><p>System password to run <cite>sudo</cite> commands on <cite>Linux</cite> machines.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str | None</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.voice_name">
-<span class="sig-name descname"><span class="pre">voice_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.voice_name" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">voice_name</span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.voice_name" title="Link to this definition">¶</a></dt>
+<dd><p>Name of the voice supported by the OperatingSystem. Defaults to the author’s favorite.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str | None</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.speech_rate">
-<span class="sig-name descname"><span class="pre">speech_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.speech_rate" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<span class="sig-name descname"><span class="pre">speech_rate</span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.speech_rate" title="Link to this definition">¶</a></dt>
+<dd><p>Speed/rate at which the text should be spoken. Defaults to the value from <cite>py3-tts</cite> module.
+To add more voices:</p>
+<blockquote>
+<div><dl class="simple">
+<dt>macOS:</dt><dd><p>System Preferences → Accessibility → Spoken Content → System voice → Manage Voices…</p>
+</dd>
+<dt>Windows:</dt><dd><p>Settings → Time &amp; Language → Speech → Manage voices → Add voices</p>
+</dd>
+</dl>
+</div></blockquote>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Annotated[int, annotated_types.Gt(gt=0)] | Annotated[float, annotated_types.Gt(gt=0)]</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.camera_index">
-<span class="sig-name descname"><span class="pre">camera_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.camera_index" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">camera_index</span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.camera_index" title="Link to this definition">¶</a></dt>
+<dd><p>Camera index that has to be used. Run camera.py to get the index value of each camera.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int | Annotated[int, annotated_types.Gt(gt=0)] | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id26">
+<span class="sig-name descname"><span class="pre">distance_unit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#jarvis.modules.models.enums.DistanceUnits" title="jarvis.modules.models.enums.DistanceUnits"><span class="pre">DistanceUnits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#id26" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id27">
+<span class="sig-name descname"><span class="pre">temperature_unit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#jarvis.modules.models.enums.TemperatureUnits" title="jarvis.modules.models.enums.TemperatureUnits"><span class="pre">TemperatureUnits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#id27" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id28">
+<span class="sig-name descname"><span class="pre">home</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">Path</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">PathType</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">path_type</span></span><span class="o"><span class="pre">=</span></span><span class="pre">dir</span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#id28" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id29">
+<span class="sig-name descname"><span class="pre">volume</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#id29" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id30">
+<span class="sig-name descname"><span class="pre">root_user</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#id30" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id31">
+<span class="sig-name descname"><span class="pre">root_password</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#id31" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id32">
+<span class="sig-name descname"><span class="pre">voice_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#id32" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id33">
+<span class="sig-name descname"><span class="pre">speech_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#id33" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id34">
+<span class="sig-name descname"><span class="pre">camera_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#id34" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -6562,8 +6593,13 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">.env</s
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.website">
-<span class="sig-name descname"><span class="pre">website</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">HttpUrl</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">HttpUrl</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.website" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.cors_domains">
+<span class="sig-name descname"><span class="pre">cors_domains</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">HttpUrl</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">HttpUrl</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.cors_domains" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.proxy_servers">
+<span class="sig-name descname"><span class="pre">proxy_servers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">IPv4Address</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">IPv4Address</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.proxy_servers" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -6604,6 +6640,11 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">.env</s
 <dl class="py attribute">
 <dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.startup_options">
 <span class="sig-name descname"><span class="pre">startup_options</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#jarvis.modules.models.enums.StartupOptions" title="jarvis.modules.models.enums.StartupOptions"><span class="pre">StartupOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#jarvis.modules.models.enums.StartupOptions" title="jarvis.modules.models.enums.StartupOptions"><span class="pre">StartupOptions</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.startup_options" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.async_background_task">
+<span class="sig-name descname"><span class="pre">async_background_task</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.async_background_task" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -6917,6 +6958,16 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">.env</s
 <dd></dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.face_recognition_learning_rate">
+<span class="sig-name descname"><span class="pre">face_recognition_learning_rate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.face_recognition_learning_rate" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.face_recognition_model">
+<span class="sig-name descname"><span class="pre">face_recognition_model</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#jarvis.modules.models.enums.FaceRecognitionModel" title="jarvis.modules.models.enums.FaceRecognitionModel"><span class="pre">FaceRecognitionModel</span></a></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.face_recognition_model" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.wake_words">
 <span class="sig-name descname"><span class="pre">wake_words</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.wake_words" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
@@ -6970,9 +7021,15 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">.env</s
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.validate_websites">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">validate_websites</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">HttpUrl</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">HttpUrl</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">HttpUrl</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.validate_websites" title="Link to this definition">¶</a></dt>
-<dd><p>Validate websites.</p>
+<dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.validate_cors_domains">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">validate_cors_domains</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">HttpUrl</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">HttpUrl</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">HttpUrl</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.validate_cors_domains" title="Link to this definition">¶</a></dt>
+<dd><p>Validate CORS domains.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="jarvis.modules.models.classes.EnvConfig.validate_proxy_servers">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">validate_proxy_servers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">IPv4Address</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">IPv4Address</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">HttpUrl</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#jarvis.modules.models.classes.EnvConfig.validate_proxy_servers" title="Link to this definition">¶</a></dt>
+<dd><p>Validate proxy servers.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -7342,13 +7399,29 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">.env</s
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="jarvis.modules.models.enums.ProcessNames.background_tasks">
-<span class="sig-name descname"><span class="pre">background_tasks</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'background_tasks'</span></span><a class="headerlink" href="#jarvis.modules.models.enums.ProcessNames.background_tasks" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="jarvis.modules.models.enums.ProcessNames.background_task">
+<span class="sig-name descname"><span class="pre">background_task</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'background_task'</span></span><a class="headerlink" href="#jarvis.modules.models.enums.ProcessNames.background_task" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <hr class="docutils" />
+<dl class="py class">
+<dt class="sig sig-object py" id="jarvis.modules.models.enums.FaceRecognitionModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">jarvis.modules.models.enums.</span></span><span class="sig-name descname"><span class="pre">FaceRecognitionModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Enum</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#jarvis.modules.models.enums.FaceRecognitionModel" title="Link to this definition">¶</a></dt>
+<dd><p>Face recognition model supported by Jarvis.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="jarvis.modules.models.enums.FaceRecognitionModel.hog">
+<span class="sig-name descname"><span class="pre">hog</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'hog'</span></span><a class="headerlink" href="#jarvis.modules.models.enums.FaceRecognitionModel.hog" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="jarvis.modules.models.enums.FaceRecognitionModel.cnn">
+<span class="sig-name descname"><span class="pre">cnn</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'cnn'</span></span><a class="headerlink" href="#jarvis.modules.models.enums.FaceRecognitionModel.cnn" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
 <hr class="docutils" />
 <dl class="py class">
 <dt class="sig sig-object py" id="jarvis.modules.models.enums.ReminderOptions">
@@ -7596,18 +7669,18 @@ If none are found, it falls back to the default file.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id26">
-<span class="sig-name descname"><span class="pre">default</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#id26" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id35">
+<span class="sig-name descname"><span class="pre">default</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#id35" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id27">
-<span class="sig-name descname"><span class="pre">options</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#id27" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id36">
+<span class="sig-name descname"><span class="pre">options</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#id36" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="id28">
-<span class="sig-name descname"><span class="pre">filepath</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">Path</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">PathType</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">path_type</span></span><span class="o"><span class="pre">=</span></span><span class="pre">file</span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#id28" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="id37">
+<span class="sig-name descname"><span class="pre">filepath</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">Path</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">PathType</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">path_type</span></span><span class="o"><span class="pre">=</span></span><span class="pre">file</span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#id37" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -7728,7 +7801,7 @@ If none are found, it falls back to the default file.</p>
 
 </section>
 <section id="module-jarvis.modules.models.models">
-<span id="id29"></span><h1>Models<a class="headerlink" href="#module-jarvis.modules.models.models" title="Link to this heading">¶</a></h1>
+<span id="id38"></span><h1>Models<a class="headerlink" href="#module-jarvis.modules.models.models" title="Link to this heading">¶</a></h1>
 <p>This is a space where all the validated environment variables are loaded and evalued as per requirements.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Models</span>
 </pre></div>
@@ -7788,8 +7861,105 @@ If none are found, it falls back to the default file.</p>
 </section>
 <section id="smart">
 <h1>Smart<a class="headerlink" href="#smart" title="Link to this heading">¶</a></h1>
-</section>
+<dl class="py class">
+<dt class="sig sig-object py" id="jarvis.modules.models.smart.LightsModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">jarvis.modules.models.smart.</span></span><span class="sig-name descname"><span class="pre">LightsModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pydantic.BaseModel</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#jarvis.modules.models.smart.LightsModel" title="Link to this definition">¶</a></dt>
+<dd><p>Data structure for lights.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">LightsModel</span>
+</pre></div>
+</div>
+<p class="rubric">Examples</p>
+<dl>
+<dt>lights:</dt><dd><dl>
+<dt>bedroom:</dt><dd><dl class="simple">
+<dt>hostnames:</dt><dd><ul class="simple">
+<li><p>ZENGGE_35_22E43F</p></li>
+</ul>
+</dd>
+</dl>
+<p>category: first floor</p>
+</dd>
+<dt>hallway:</dt><dd><dl class="simple">
+<dt>ipaddresses:</dt><dd><ul class="simple">
+<li><p>192.168.1.102</p></li>
+<li><p>192.168.1.103</p></li>
+</ul>
+</dd>
+</dl>
+<p>category: first floor</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ul>
+<li><p>The identifier for a device can be a mix of both IP address and hostname.</p></li>
+<li><p>Optional category allows controlling multiple devices together based on the location or type.</p></li>
+<li><div class="line-block">
+<div class="line">For example, all devices in the first floor can be categorized as “first floor”</div>
+<div class="line">and can be controlled together by using the category name.</div>
+</div>
+</li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="jarvis.modules.models.smart.LightsModel.hostnames">
+<span class="sig-name descname"><span class="pre">hostnames</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#jarvis.modules.models.smart.LightsModel.hostnames" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="jarvis.modules.models.smart.LightsModel.ipaddresses">
+<span class="sig-name descname"><span class="pre">ipaddresses</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">IPv4Address</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#jarvis.modules.models.smart.LightsModel.ipaddresses" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="jarvis.modules.models.smart.LightsModel.category">
+<span class="sig-name descname"><span class="pre">category</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#jarvis.modules.models.smart.LightsModel.category" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
 <hr class="docutils" />
+<dl class="py class">
+<dt class="sig sig-object py" id="jarvis.modules.models.smart.TvModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">jarvis.modules.models.smart.</span></span><span class="sig-name descname"><span class="pre">TvModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pydantic.BaseModel</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#jarvis.modules.models.smart.TvModel" title="Link to this definition">¶</a></dt>
+<dd><p>Data structure for TV.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">TvModel</span>
+</pre></div>
+</div>
+<p class="rubric">Examples</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">living room tv</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">hostname</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LGwebOSTV</span>
+<span class="w">  </span><span class="nt">mac_address</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">F8:2A:3B:11:61:9A</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A8:2A:4B:11:61:9B</span>
+<span class="nt">bedroom tv</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">hostname</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LGWebOSTV</span>
+<span class="w">  </span><span class="nt">mac_address</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">78:80:38:FF:4F:B6</span>
+<span class="w">  </span><span class="nt">client_key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">123abc456</span>
+</pre></div>
+</div>
+<p class="rubric">Notes</p>
+<p>Hostname is required to identify the TV and can be used to get the IP address of the TV.
+MAC address is required to turn on the TV using Wake-on-LAN.
+Client key is required for LG TVs for initial authentication. It is not required for Roku TVs.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="jarvis.modules.models.smart.TvModel.hostname">
+<span class="sig-name descname"><span class="pre">hostname</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#jarvis.modules.models.smart.TvModel.hostname" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="jarvis.modules.models.smart.TvModel.mac_address">
+<span class="sig-name descname"><span class="pre">mac_address</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#jarvis.modules.models.smart.TvModel.mac_address" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="jarvis.modules.models.smart.TvModel.client_key">
+<span class="sig-name descname"><span class="pre">client_key</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#jarvis.modules.models.smart.TvModel.client_key" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
 <section id="module-jarvis.modules.models.squire">
 <span id="squire"></span><h1>Squire<a class="headerlink" href="#module-jarvis.modules.models.squire" title="Link to this heading">¶</a></h1>
 <dl class="py function">
@@ -8326,8 +8496,8 @@ If none are found, it falls back to the default file.</p>
 </dd></dl>
 
 </section>
-<section id="id30">
-<h1>Conditions<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h1>
+<section id="id39">
+<h1>Conditions<a class="headerlink" href="#id39" title="Link to this heading">¶</a></h1>
 <p id="module-jarvis.modules.conditions.conversation">List of conversational keywords for each variable which is condition matched in main module.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Conversation</span>
 </pre></div>
@@ -8383,8 +8553,8 @@ If none are found, it falls back to the default file.</p>
 </dd></dl>
 
 </section>
-<section id="id31">
-<h1>Crontab<a class="headerlink" href="#id31" title="Link to this heading">¶</a></h1>
+<section id="id40">
+<h1>Crontab<a class="headerlink" href="#id40" title="Link to this heading">¶</a></h1>
 <p id="module-jarvis.modules.crontab.expression">Module to handle crontab expressions.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Expression</span>
 </pre></div>
@@ -8849,16 +9019,6 @@ If none are found, it falls back to the default file.</p>
 </ul>
 </dd>
 </dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="jarvis.modules.facenet.face.FaceNet.LEARNING_RATE">
-<span class="sig-name descname"><span class="pre">LEARNING_RATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.6</span></span><a class="headerlink" href="#jarvis.modules.facenet.face.FaceNet.LEARNING_RATE" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="jarvis.modules.facenet.face.FaceNet.MODEL">
-<span class="sig-name descname"><span class="pre">MODEL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'hog'</span></span><a class="headerlink" href="#jarvis.modules.facenet.face.FaceNet.MODEL" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py" id="jarvis.modules.facenet.face.FaceNet.load_dataset">
 <span class="sig-name descname"><span class="pre">load_dataset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">location</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#jarvis.modules.facenet.face.FaceNet.load_dataset" title="Link to this definition">¶</a></dt>
@@ -8925,8 +9085,8 @@ If none are found, it falls back to the default file.</p>
 </dd></dl>
 
 </section>
-<section id="id32">
-<h1>Lights<a class="headerlink" href="#id32" title="Link to this heading">¶</a></h1>
+<section id="id41">
+<h1>Lights<a class="headerlink" href="#id41" title="Link to this heading">¶</a></h1>
 <p id="module-jarvis.modules.lights.smart_lights">Module to control smart lights using MagicHomeAPI.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">SmartLights</span>
 </pre></div>
@@ -9945,7 +10105,7 @@ A <code class="docutils literal notranslate"><span class="pre">&#64;retry</span>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="jarvis.modules.utils.util.get_closest_match">
-<span class="sig-prename descclassname"><span class="pre">jarvis.modules.utils.util.</span></span><span class="sig-name descname"><span class="pre">get_closest_match</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">match_list</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_ratio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span></span><a class="headerlink" href="#jarvis.modules.utils.util.get_closest_match" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">jarvis.modules.utils.util.</span></span><span class="sig-name descname"><span class="pre">get_closest_match</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">match_list</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_ratio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#jarvis.modules.utils.util.get_closest_match" title="Link to this definition">¶</a></dt>
 <dd><p>Get the closest matching word from a list of words.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -9959,7 +10119,7 @@ A <code class="docutils literal notranslate"><span class="pre">&#64;retry</span>
 <dd class="field-even"><p>Returns the text that matches closest in the list or a dictionary of the closest match and the match ratio.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Dict[str, float] | str</p>
+<dd class="field-odd"><p>Any</p>
 </dd>
 </dl>
 </dd></dl>
@@ -10270,8 +10430,8 @@ A <code class="docutils literal notranslate"><span class="pre">&#64;retry</span>
 </dd></dl>
 
 </section>
-<section id="id33">
-<h1>Telegram<a class="headerlink" href="#id33" title="Link to this heading">¶</a></h1>
+<section id="id42">
+<h1>Telegram<a class="headerlink" href="#id42" title="Link to this heading">¶</a></h1>
 <p id="module-jarvis.modules.telegram.bot">Module for TelegramAPI.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Bot</span>
 </pre></div>
@@ -10824,7 +10984,7 @@ A <code class="docutils literal notranslate"><span class="pre">&#64;retry</span>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="jarvis.modules.telegram.webhook.set_webhook">
-<span class="sig-prename descclassname"><span class="pre">jarvis.modules.telegram.webhook.</span></span><span class="sig-name descname"><span class="pre">set_webhook</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">HttpUrl</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">webhook</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">HttpUrl</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Logger</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#jarvis.modules.telegram.webhook.set_webhook" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">jarvis.modules.telegram.webhook.</span></span><span class="sig-name descname"><span class="pre">set_webhook</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">HttpUrl</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">webhook</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">HttpUrl</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Logger</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#jarvis.modules.telegram.webhook.set_webhook" title="Link to this definition">¶</a></dt>
 <dd><p>Set webhook.</p>
 <p class="rubric">References</p>
 <p><a class="reference external" href="https://core.telegram.org/bots/api#setwebhook">https://core.telegram.org/bots/api#setwebhook</a></p>
@@ -12082,8 +12242,8 @@ mac address given as a parameter.</p>
 </dd></dl>
 
 </section>
-<section id="id34">
-<h1>Widget<a class="headerlink" href="#id34" title="Link to this heading">¶</a></h1>
+<section id="id43">
+<h1>Widget<a class="headerlink" href="#id43" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="jarvis.modules.microphone.widget.WavePattern">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">jarvis.modules.microphone.widget.</span></span><span class="sig-name descname"><span class="pre">WavePattern</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">QWidget</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#jarvis.modules.microphone.widget.WavePattern" title="Link to this definition">¶</a></dt>
@@ -12838,7 +12998,6 @@ Behavior depends on the current state:</p>
 <li><a class="reference internal" href="#jarvis.executors.internet.ip_info"><code class="docutils literal notranslate"><span class="pre">ip_info()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.executors.internet.get_connection_info"><code class="docutils literal notranslate"><span class="pre">get_connection_info()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.executors.internet.speed_test"><code class="docutils literal notranslate"><span class="pre">speed_test()</span></code></a></li>
-<li><a class="reference internal" href="#jarvis.executors.internet.get_tunnel"><code class="docutils literal notranslate"><span class="pre">get_tunnel()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#module-jarvis.executors.ios_functions">iOS Functions</a><ul>
@@ -12855,6 +13014,7 @@ Behavior depends on the current state:</p>
 <li><a class="reference internal" href="#jarvis.executors.lights.ThreadExecutor.avail_check"><code class="docutils literal notranslate"><span class="pre">ThreadExecutor.avail_check()</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#jarvis.executors.lights.map_lights_by_location"><code class="docutils literal notranslate"><span class="pre">map_lights_by_location()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.executors.lights.lights"><code class="docutils literal notranslate"><span class="pre">lights()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.executors.lights_squire.turn_off"><code class="docutils literal notranslate"><span class="pre">turn_off()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.executors.lights_squire.warm"><code class="docutils literal notranslate"><span class="pre">warm()</span></code></a></li>
@@ -12924,6 +13084,7 @@ Behavior depends on the current state:</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#module-jarvis.executors.process_map">Process Map</a><ul>
+<li><a class="reference internal" href="#jarvis.executors.process_map.background_task"><code class="docutils literal notranslate"><span class="pre">background_task()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.executors.process_map.assert_process_names"><code class="docutils literal notranslate"><span class="pre">assert_process_names()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.executors.process_map.base"><code class="docutils literal notranslate"><span class="pre">base()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.executors.process_map.get"><code class="docutils literal notranslate"><span class="pre">get()</span></code></a></li>
@@ -12991,7 +13152,6 @@ Behavior depends on the current state:</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#module-jarvis.executors.telegram">Telegram</a><ul>
-<li><a class="reference internal" href="#jarvis.executors.telegram.get_webhook_origin"><code class="docutils literal notranslate"><span class="pre">get_webhook_origin()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.executors.telegram.telegram_api"><code class="docutils literal notranslate"><span class="pre">telegram_api()</span></code></a></li>
 </ul>
 </li>
@@ -13046,20 +13206,6 @@ Behavior depends on the current state:</p>
 </li>
 <li><a class="reference internal" href="#models">———-Models———-</a></li>
 <li><a class="reference internal" href="#module-jarvis.modules.models.classes">Classes</a><ul>
-<li><a class="reference internal" href="#jarvis.modules.models.classes.VehicleConnection"><code class="docutils literal notranslate"><span class="pre">VehicleConnection</span></code></a><ul>
-<li><a class="reference internal" href="#jarvis.modules.models.classes.VehicleConnection.vin"><code class="docutils literal notranslate"><span class="pre">VehicleConnection.vin</span></code></a></li>
-<li><a class="reference internal" href="#jarvis.modules.models.classes.VehicleConnection.device_id"><code class="docutils literal notranslate"><span class="pre">VehicleConnection.device_id</span></code></a></li>
-<li><a class="reference internal" href="#jarvis.modules.models.classes.VehicleConnection.expiration"><code class="docutils literal notranslate"><span class="pre">VehicleConnection.expiration</span></code></a></li>
-<li><a class="reference internal" href="#jarvis.modules.models.classes.VehicleConnection.control"><code class="docutils literal notranslate"><span class="pre">VehicleConnection.control</span></code></a></li>
-<li><a class="reference internal" href="#jarvis.modules.models.classes.VehicleConnection.refresh_token"><code class="docutils literal notranslate"><span class="pre">VehicleConnection.refresh_token</span></code></a></li>
-<li><a class="reference internal" href="#jarvis.modules.models.classes.VehicleConnection.Config"><code class="docutils literal notranslate"><span class="pre">VehicleConnection.Config</span></code></a><ul>
-<li><a class="reference internal" href="#jarvis.modules.models.classes.VehicleConnection.Config.arbitrary_types_allowed"><code class="docutils literal notranslate"><span class="pre">VehicleConnection.Config.arbitrary_types_allowed</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#jarvis.modules.models.classes.VehicleConnection._abc_impl"><code class="docutils literal notranslate"><span class="pre">VehicleConnection._abc_impl</span></code></a></li>
-<li><a class="reference internal" href="#jarvis.modules.models.classes.VehicleConnection.model_config"><code class="docutils literal notranslate"><span class="pre">VehicleConnection.model_config</span></code></a></li>
-</ul>
-</li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.env_vault_loader"><code class="docutils literal notranslate"><span class="pre">env_vault_loader()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.env_file_loader"><code class="docutils literal notranslate"><span class="pre">env_file_loader()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.Settings"><code class="docutils literal notranslate"><span class="pre">Settings</span></code></a><ul>
@@ -13105,6 +13251,15 @@ Behavior depends on the current state:</p>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.voice_name"><code class="docutils literal notranslate"><span class="pre">EnvConfig.voice_name</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.speech_rate"><code class="docutils literal notranslate"><span class="pre">EnvConfig.speech_rate</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.camera_index"><code class="docutils literal notranslate"><span class="pre">EnvConfig.camera_index</span></code></a></li>
+<li><a class="reference internal" href="#id26"><code class="docutils literal notranslate"><span class="pre">EnvConfig.distance_unit</span></code></a></li>
+<li><a class="reference internal" href="#id27"><code class="docutils literal notranslate"><span class="pre">EnvConfig.temperature_unit</span></code></a></li>
+<li><a class="reference internal" href="#id28"><code class="docutils literal notranslate"><span class="pre">EnvConfig.home</span></code></a></li>
+<li><a class="reference internal" href="#id29"><code class="docutils literal notranslate"><span class="pre">EnvConfig.volume</span></code></a></li>
+<li><a class="reference internal" href="#id30"><code class="docutils literal notranslate"><span class="pre">EnvConfig.root_user</span></code></a></li>
+<li><a class="reference internal" href="#id31"><code class="docutils literal notranslate"><span class="pre">EnvConfig.root_password</span></code></a></li>
+<li><a class="reference internal" href="#id32"><code class="docutils literal notranslate"><span class="pre">EnvConfig.voice_name</span></code></a></li>
+<li><a class="reference internal" href="#id33"><code class="docutils literal notranslate"><span class="pre">EnvConfig.speech_rate</span></code></a></li>
+<li><a class="reference internal" href="#id34"><code class="docutils literal notranslate"><span class="pre">EnvConfig.camera_index</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.speaker_index"><code class="docutils literal notranslate"><span class="pre">EnvConfig.speaker_index</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.microphone_index"><code class="docutils literal notranslate"><span class="pre">EnvConfig.microphone_index</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.debug"><code class="docutils literal notranslate"><span class="pre">EnvConfig.debug</span></code></a></li>
@@ -13112,7 +13267,8 @@ Behavior depends on the current state:</p>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.birthday"><code class="docutils literal notranslate"><span class="pre">EnvConfig.birthday</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.title"><code class="docutils literal notranslate"><span class="pre">EnvConfig.title</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.name"><code class="docutils literal notranslate"><span class="pre">EnvConfig.name</span></code></a></li>
-<li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.website"><code class="docutils literal notranslate"><span class="pre">EnvConfig.website</span></code></a></li>
+<li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.cors_domains"><code class="docutils literal notranslate"><span class="pre">EnvConfig.cors_domains</span></code></a></li>
+<li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.proxy_servers"><code class="docutils literal notranslate"><span class="pre">EnvConfig.proxy_servers</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.plot_mic"><code class="docutils literal notranslate"><span class="pre">EnvConfig.plot_mic</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.ntfy_url"><code class="docutils literal notranslate"><span class="pre">EnvConfig.ntfy_url</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.ntfy_username"><code class="docutils literal notranslate"><span class="pre">EnvConfig.ntfy_username</span></code></a></li>
@@ -13121,6 +13277,7 @@ Behavior depends on the current state:</p>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.notify_reminders"><code class="docutils literal notranslate"><span class="pre">EnvConfig.notify_reminders</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.author_mode"><code class="docutils literal notranslate"><span class="pre">EnvConfig.author_mode</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.startup_options"><code class="docutils literal notranslate"><span class="pre">EnvConfig.startup_options</span></code></a></li>
+<li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.async_background_task"><code class="docutils literal notranslate"><span class="pre">EnvConfig.async_background_task</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.weather_apikey"><code class="docutils literal notranslate"><span class="pre">EnvConfig.weather_apikey</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.weather_endpoint"><code class="docutils literal notranslate"><span class="pre">EnvConfig.weather_endpoint</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.maps_apikey"><code class="docutils literal notranslate"><span class="pre">EnvConfig.maps_apikey</span></code></a></li>
@@ -13183,6 +13340,8 @@ Behavior depends on the current state:</p>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.weather_alert_max"><code class="docutils literal notranslate"><span class="pre">EnvConfig.weather_alert_max</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.wifi_ssid"><code class="docutils literal notranslate"><span class="pre">EnvConfig.wifi_ssid</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.wifi_password"><code class="docutils literal notranslate"><span class="pre">EnvConfig.wifi_password</span></code></a></li>
+<li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.face_recognition_learning_rate"><code class="docutils literal notranslate"><span class="pre">EnvConfig.face_recognition_learning_rate</span></code></a></li>
+<li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.face_recognition_model"><code class="docutils literal notranslate"><span class="pre">EnvConfig.face_recognition_model</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.wake_words"><code class="docutils literal notranslate"><span class="pre">EnvConfig.wake_words</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.Config"><code class="docutils literal notranslate"><span class="pre">EnvConfig.Config</span></code></a><ul>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.Config.env_prefix"><code class="docutils literal notranslate"><span class="pre">EnvConfig.Config.env_prefix</span></code></a></li>
@@ -13191,7 +13350,8 @@ Behavior depends on the current state:</p>
 </li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.from_env_file"><code class="docutils literal notranslate"><span class="pre">EnvConfig.from_env_file()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.validate_weather_endpoint"><code class="docutils literal notranslate"><span class="pre">EnvConfig.validate_weather_endpoint()</span></code></a></li>
-<li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.validate_websites"><code class="docutils literal notranslate"><span class="pre">EnvConfig.validate_websites()</span></code></a></li>
+<li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.validate_cors_domains"><code class="docutils literal notranslate"><span class="pre">EnvConfig.validate_cors_domains()</span></code></a></li>
+<li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.validate_proxy_servers"><code class="docutils literal notranslate"><span class="pre">EnvConfig.validate_proxy_servers()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.validate_notify_reminders"><code class="docutils literal notranslate"><span class="pre">EnvConfig.validate_notify_reminders()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.validate_startup_options"><code class="docutils literal notranslate"><span class="pre">EnvConfig.validate_startup_options()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.classes.EnvConfig.validate_microphone_index"><code class="docutils literal notranslate"><span class="pre">EnvConfig.validate_microphone_index()</span></code></a></li>
@@ -13274,7 +13434,12 @@ Behavior depends on the current state:</p>
 <li><a class="reference internal" href="#jarvis.modules.models.enums.ProcessNames.ui_process"><code class="docutils literal notranslate"><span class="pre">ProcessNames.ui_process</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.enums.ProcessNames.telegram_api"><code class="docutils literal notranslate"><span class="pre">ProcessNames.telegram_api</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.enums.ProcessNames.listener_widget"><code class="docutils literal notranslate"><span class="pre">ProcessNames.listener_widget</span></code></a></li>
-<li><a class="reference internal" href="#jarvis.modules.models.enums.ProcessNames.background_tasks"><code class="docutils literal notranslate"><span class="pre">ProcessNames.background_tasks</span></code></a></li>
+<li><a class="reference internal" href="#jarvis.modules.models.enums.ProcessNames.background_task"><code class="docutils literal notranslate"><span class="pre">ProcessNames.background_task</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#jarvis.modules.models.enums.FaceRecognitionModel"><code class="docutils literal notranslate"><span class="pre">FaceRecognitionModel</span></code></a><ul>
+<li><a class="reference internal" href="#jarvis.modules.models.enums.FaceRecognitionModel.hog"><code class="docutils literal notranslate"><span class="pre">FaceRecognitionModel.hog</span></code></a></li>
+<li><a class="reference internal" href="#jarvis.modules.models.enums.FaceRecognitionModel.cnn"><code class="docutils literal notranslate"><span class="pre">FaceRecognitionModel.cnn</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#jarvis.modules.models.enums.ReminderOptions"><code class="docutils literal notranslate"><span class="pre">ReminderOptions</span></code></a><ul>
@@ -13327,9 +13492,9 @@ Behavior depends on the current state:</p>
 <li><a class="reference internal" href="#jarvis.modules.models.env_file.EnvFile.default"><code class="docutils literal notranslate"><span class="pre">EnvFile.default</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.env_file.EnvFile.options"><code class="docutils literal notranslate"><span class="pre">EnvFile.options</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.env_file.EnvFile.filepath"><code class="docutils literal notranslate"><span class="pre">EnvFile.filepath</span></code></a></li>
-<li><a class="reference internal" href="#id26"><code class="docutils literal notranslate"><span class="pre">EnvFile.default</span></code></a></li>
-<li><a class="reference internal" href="#id27"><code class="docutils literal notranslate"><span class="pre">EnvFile.options</span></code></a></li>
-<li><a class="reference internal" href="#id28"><code class="docutils literal notranslate"><span class="pre">EnvFile.filepath</span></code></a></li>
+<li><a class="reference internal" href="#id35"><code class="docutils literal notranslate"><span class="pre">EnvFile.default</span></code></a></li>
+<li><a class="reference internal" href="#id36"><code class="docutils literal notranslate"><span class="pre">EnvFile.options</span></code></a></li>
+<li><a class="reference internal" href="#id37"><code class="docutils literal notranslate"><span class="pre">EnvFile.filepath</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.env_file.EnvFile.from_preset"><code class="docutils literal notranslate"><span class="pre">EnvFile.from_preset()</span></code></a></li>
 </ul>
 </li>
@@ -13367,7 +13532,21 @@ Behavior depends on the current state:</p>
 <li><a class="reference internal" href="#jarvis.modules.models.models._global_validations"><code class="docutils literal notranslate"><span class="pre">_global_validations()</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#smart">Smart</a></li>
+<li><a class="reference internal" href="#smart">Smart</a><ul>
+<li><a class="reference internal" href="#jarvis.modules.models.smart.LightsModel"><code class="docutils literal notranslate"><span class="pre">LightsModel</span></code></a><ul>
+<li><a class="reference internal" href="#jarvis.modules.models.smart.LightsModel.hostnames"><code class="docutils literal notranslate"><span class="pre">LightsModel.hostnames</span></code></a></li>
+<li><a class="reference internal" href="#jarvis.modules.models.smart.LightsModel.ipaddresses"><code class="docutils literal notranslate"><span class="pre">LightsModel.ipaddresses</span></code></a></li>
+<li><a class="reference internal" href="#jarvis.modules.models.smart.LightsModel.category"><code class="docutils literal notranslate"><span class="pre">LightsModel.category</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#jarvis.modules.models.smart.TvModel"><code class="docutils literal notranslate"><span class="pre">TvModel</span></code></a><ul>
+<li><a class="reference internal" href="#jarvis.modules.models.smart.TvModel.hostname"><code class="docutils literal notranslate"><span class="pre">TvModel.hostname</span></code></a></li>
+<li><a class="reference internal" href="#jarvis.modules.models.smart.TvModel.mac_address"><code class="docutils literal notranslate"><span class="pre">TvModel.mac_address</span></code></a></li>
+<li><a class="reference internal" href="#jarvis.modules.models.smart.TvModel.client_key"><code class="docutils literal notranslate"><span class="pre">TvModel.client_key</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li><a class="reference internal" href="#module-jarvis.modules.models.squire">Squire</a><ul>
 <li><a class="reference internal" href="#jarvis.modules.models.squire.get_distributor_info_linux"><code class="docutils literal notranslate"><span class="pre">get_distributor_info_linux()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.models.squire.channel_validator"><code class="docutils literal notranslate"><span class="pre">channel_validator()</span></code></a></li>
@@ -13430,12 +13609,12 @@ Behavior depends on the current state:</p>
 <li><a class="reference internal" href="#jarvis.modules.cache.cache.timed_cache"><code class="docutils literal notranslate"><span class="pre">timed_cache()</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id30">Conditions</a><ul>
+<li><a class="reference internal" href="#id39">Conditions</a><ul>
 <li><a class="reference internal" href="#jarvis.modules.conditions.conversation.conversation_mapping"><code class="docutils literal notranslate"><span class="pre">conversation_mapping()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.conditions.keywords.keyword_mapping"><code class="docutils literal notranslate"><span class="pre">keyword_mapping()</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id31">Crontab</a><ul>
+<li><a class="reference internal" href="#id40">Crontab</a><ul>
 <li><a class="reference internal" href="#jarvis.modules.crontab.expression.CronExpression"><code class="docutils literal notranslate"><span class="pre">CronExpression</span></code></a><ul>
 <li><a class="reference internal" href="#jarvis.modules.crontab.expression.CronExpression.DAY_NAMES"><code class="docutils literal notranslate"><span class="pre">CronExpression.DAY_NAMES</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.crontab.expression.CronExpression.MINUTES"><code class="docutils literal notranslate"><span class="pre">CronExpression.MINUTES</span></code></a></li>
@@ -13493,8 +13672,6 @@ Behavior depends on the current state:</p>
 <li><a class="reference internal" href="#jarvis.modules.facenet.face.verify_image"><code class="docutils literal notranslate"><span class="pre">verify_image()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.facenet.face.condition_check"><code class="docutils literal notranslate"><span class="pre">condition_check()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.facenet.face.FaceNet"><code class="docutils literal notranslate"><span class="pre">FaceNet</span></code></a><ul>
-<li><a class="reference internal" href="#jarvis.modules.facenet.face.FaceNet.LEARNING_RATE"><code class="docutils literal notranslate"><span class="pre">FaceNet.LEARNING_RATE</span></code></a></li>
-<li><a class="reference internal" href="#jarvis.modules.facenet.face.FaceNet.MODEL"><code class="docutils literal notranslate"><span class="pre">FaceNet.MODEL</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.facenet.face.FaceNet.load_dataset"><code class="docutils literal notranslate"><span class="pre">FaceNet.load_dataset()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.facenet.face.FaceNet.recognizer"><code class="docutils literal notranslate"><span class="pre">FaceNet.recognizer()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.facenet.face.FaceNet.detector"><code class="docutils literal notranslate"><span class="pre">FaceNet.detector()</span></code></a></li>
@@ -13503,7 +13680,7 @@ Behavior depends on the current state:</p>
 </li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id32">Lights</a><ul>
+<li><a class="reference internal" href="#id41">Lights</a><ul>
 <li><a class="reference internal" href="#jarvis.modules.lights.smart_lights.check_number_range"><code class="docutils literal notranslate"><span class="pre">check_number_range()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.lights.smart_lights.calculate_checksum"><code class="docutils literal notranslate"><span class="pre">calculate_checksum()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.lights.smart_lights.MagicHomeApi"><code class="docutils literal notranslate"><span class="pre">MagicHomeApi</span></code></a><ul>
@@ -13619,7 +13796,7 @@ Behavior depends on the current state:</p>
 <li><a class="reference internal" href="#jarvis.modules.utils.util.browser_headers"><code class="docutils literal notranslate"><span class="pre">browser_headers()</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id33">Telegram</a><ul>
+<li><a class="reference internal" href="#id42">Telegram</a><ul>
 <li><a class="reference internal" href="#jarvis.modules.telegram.bot.username_is_valid"><code class="docutils literal notranslate"><span class="pre">username_is_valid()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.telegram.bot.greeting"><code class="docutils literal notranslate"><span class="pre">greeting()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.telegram.bot.get_title_by_name"><code class="docutils literal notranslate"><span class="pre">get_title_by_name()</span></code></a></li>
@@ -13840,7 +14017,7 @@ Behavior depends on the current state:</p>
 </li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id34">Widget</a><ul>
+<li><a class="reference internal" href="#id43">Widget</a><ul>
 <li><a class="reference internal" href="#jarvis.modules.microphone.widget.WavePattern"><code class="docutils literal notranslate"><span class="pre">WavePattern</span></code></a><ul>
 <li><a class="reference internal" href="#jarvis.modules.microphone.widget.WavePattern.start"><code class="docutils literal notranslate"><span class="pre">WavePattern.start()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.microphone.widget.WavePattern.stop"><code class="docutils literal notranslate"><span class="pre">WavePattern.stop()</span></code></a></li>

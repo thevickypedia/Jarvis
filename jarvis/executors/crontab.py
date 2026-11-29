@@ -72,5 +72,5 @@ def validate_jobs(log: bool = True) -> Generator[expression.CronExpression]:
                 models.env.robinhood_pass,
             )
         ):
-            yield scheduler.rh_cron_schedule(extended=True)
+            yield scheduler.rh_cron_schedule()
         yield scheduler.sm_cron_schedule(include_weekends=True)

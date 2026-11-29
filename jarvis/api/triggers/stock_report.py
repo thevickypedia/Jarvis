@@ -2,17 +2,10 @@
 
 import logging
 import math
-import os
 from datetime import datetime
 from typing import Tuple
 
 import jinja2
-import robin_stocks.robinhood as rh
-from blockstdout import BlockPrint
-
-from jarvis.executors import robinhood
-
-rh.set_output(open(os.devnull, "w"))
 
 
 class Investment:
@@ -27,7 +20,13 @@ class Investment:
     def __init__(self, logger: logging.Logger):
         """Authenticates Robinhood object and gathers the portfolio information to store it in a variable."""
         self.logger = logger
-        self.result = robinhood.get_positions()
+        from jarvis.executors import robinhood
+
+        if robinhood_executor := robinhood.Robinhood(custom_logger=logger):
+            self.robinhood = robinhood_executor
+            self.result = robinhood_executor.get_positions()
+        else:
+            exit(1)
 
     def watcher(self) -> Tuple[str, str, str, str, str]:
         """Gathers all the information and wraps into parts of strings to create an HTML file.
@@ -47,7 +46,7 @@ class Investment:
             num_stocks += 1
             num_shares += shares_count
             ticker = data["symbol"]
-            if not (raw_details := robinhood.get_stock_info(ticker)):
+            if not (raw_details := self.robinhood.get_stock_info(ticker)):
                 continue
             stock_name = raw_details["simple_name"]
             buy = round(float(data["average_buy_price"]), 2)
@@ -81,7 +80,7 @@ class Investment:
             loss_output += value[1]
             loss_total.append(value[0])
 
-        portfolio = robinhood.get_portfolio()
+        portfolio = self.robinhood.get_portfolio()
         port_msg = (
             f"\nTotal Profit: ${round(math.fsum(profit_total), 2):,}\n"
             f"Total Loss: ${round(math.fsum(loss_total), 2):,}\n\n"
@@ -133,24 +132,22 @@ class Investment:
         if not models.env.robinhood_watchlist:
             return r1, r2
         self.logger.info("Gathering watchlist information for: %s", models.env.robinhood_watchlist)
-        with BlockPrint():
-            if watchlist := rh.get_watchlist_by_name(models.env.robinhood_watchlist):
-                watchlist_results = watchlist["results"]
-            else:
-                return r1, r2
+        if watchlist := self.robinhood.rh.get_watchlist_by_name(models.env.robinhood_watchlist):
+            watchlist_results = watchlist["results"]
+        else:
+            return r1, r2
         instruments = [data["instrument"] for data in self.result] if strict else []
         for item in watchlist_results:
             if strict and item["url"] in instruments:
                 continue
             ticker = item["symbol"]
-            with BlockPrint():
-                if interval == "hour":
-                    historic_data = rh.get_stock_historicals(ticker, "hour", "day")
-                else:
-                    historic_data = rh.get_stock_historicals(ticker, "10minute", "day")
+            if interval == "hour":
+                historic_data = self.robinhood.rh.get_stock_historicals(ticker, "hour", "day")
+            else:
+                historic_data = self.robinhood.rh.get_stock_historicals(ticker, "10minute", "day")
             if not (numbers := [round(float(each_item["close_price"]), 2) for each_item in historic_data]):
                 return r1, r2
-            if not (raw_details := robinhood.get_stock_info(ticker)):
+            if not (raw_details := self.robinhood.get_stock_info(ticker)):
                 continue
             stock_name = raw_details["simple_name"]
             price = round(float(raw_details["last_trade_price"]), 2)

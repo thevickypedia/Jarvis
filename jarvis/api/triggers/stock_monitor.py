@@ -84,7 +84,8 @@ class StockMonitor:
     def at_exit(self):
         """Removes bin file created by webull client and updates the repeat alerts YAML mapping."""
         stockmonitor_squire.put_daily_alerts(params=self.repeat_alerts)
-        os.remove("did.bin") if os.path.isfile("did.bin") else None
+        if os.path.isfile("did.bin"):
+            os.remove("did.bin")
 
     def group_data(self) -> None:
         """Groups columns in the database by ticker to check the current prices and by email to send a notification.
@@ -189,17 +190,15 @@ class StockMonitor:
             bool:
             Returns a boolean flag indicating a repeat signal was generated.
         """
-        for repeater in self.repeat_alerts:
+        for index, repeater in enumerate(self.repeat_alerts):
             for alert_time, alert_entry in repeater.items():
                 if alert_entry == condition_list:
-                    # no notification should be triggered
+                    # No notification should be triggered
                     if time.time() <= alert_time + hours * 60 * 60:
                         return True
                     else:
-                        try:
-                            self.repeat_alerts.remove({alert_time: alert_entry})
-                        except ValueError as err:
-                            self.logger.error(err)
+                        self.repeat_alerts.pop(index)
+                        break
         return False
 
     def send_notification(self) -> None:
@@ -228,7 +227,9 @@ class StockMonitor:
                 minimum = trigger[2]
                 correction = trigger[3]
                 daily_alerts = trigger[4]
-                if not prices[ticker]:
+                ticker_price = prices.get(ticker)
+                if not ticker_price:
+                    self.logger.warning("Failed to get price info for: '%s'", ticker)
                     continue
                 if daily_alerts == "on" and self.skip_signal(
                     condition_list=(
@@ -242,31 +243,38 @@ class StockMonitor:
                 ):
                     self.logger.info("Skipping validations due to daily alerts.")
                     continue
+                _exchange_code = ticker_price.get("exchange_code")
+                _ticker_price = ticker_price.get("price")
+                if _exchange_code and _ticker_price:
+                    _exchange_code = str(_exchange_code)
+                    _ticker_price = float(_ticker_price)
+                else:
+                    self.logger.warning("Exchange code and ticker price not found in '%s'", ticker_price)
+                    continue
                 ticker_hyperlinked = (
-                    '<a href="https://www.webull.com/quote/'
-                    f'{prices[ticker]["exchange_code"].lower()}-{ticker.lower()}">{ticker}</a>'
+                    '<a href="https://www.webull.com/quote/' f'{_exchange_code.lower()}-{ticker.lower()}">{ticker}</a>'
                 )
                 if not maximum and not minimum:
                     raise ValueError("Un-processable without both min and max")
                 maximum = util.format_nos(maximum)
                 minimum = util.format_nos(minimum)
                 email_text = ""
-                if maximum and prices[ticker]["price"] >= maximum:
+                if maximum and _ticker_price >= maximum:
                     email_text += f"{ticker_hyperlinked} has increased more than the set value: ${maximum:,}"
-                elif maximum and self.closest_maximum(prices[ticker]["price"], maximum, correction):
+                elif maximum and self.closest_maximum(_ticker_price, maximum, correction):
                     email_text += (
                         f"{ticker_hyperlinked} is close (within {correction}% range) to the set "
                         f"maximum value: ${maximum:,}"
                     )
-                elif minimum and prices[ticker]["price"] <= minimum:
+                elif minimum and _ticker_price <= minimum:
                     email_text += f"{ticker_hyperlinked} has decreased less than the set value: ${minimum:,}"
-                elif minimum and self.closest_minimum(prices[ticker]["price"], minimum, correction):
+                elif minimum and self.closest_minimum(_ticker_price, minimum, correction):
                     email_text += (
                         f"{ticker_hyperlinked} is close (within {correction}% range) to the set "
                         f"minimum value: ${minimum:,}"
                     )
                 if email_text:
-                    email_text += f"<br>Current price of {ticker_hyperlinked} is ${prices[ticker]['price']:,}"
+                    email_text += f"<br>Current price of {ticker_hyperlinked} is ${_ticker_price:,}"
                     datastore["text_gathered"].append(email_text)
                     datastore["removals"].append(
                         (

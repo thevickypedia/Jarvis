@@ -13,21 +13,11 @@ import re
 import socket
 import string
 import uuid
-from datetime import UTC, datetime, timezone
+from datetime import datetime, timezone
 from typing import Any, Dict, Hashable, List, Tuple
 
 
-def get_timezone() -> str:
-    """Get local timezone using datetime module.
-
-    Returns:
-        str:
-        Returns local timezone abbreviation.
-    """
-    return datetime.now(UTC).astimezone().tzname()
-
-
-def epoch_to_datetime(seconds: int | float, format_: str = None, zone: timezone = None) -> datetime | str:
+def epoch_to_datetime(seconds: int | float, format_: str | None = None, zone: timezone | None = None) -> datetime | str:
     """Convert epoch time to datetime.
 
     Args:
@@ -278,6 +268,7 @@ def delay_calculator(phrase: str) -> int | float:
     return count * delay
 
 
+# TODO: Change type hint to a Literal
 def extract_nos(input_: str, method: type = float) -> int | float | None:
     """Extracts number part from a string.
 

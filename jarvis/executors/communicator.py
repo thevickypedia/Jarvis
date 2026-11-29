@@ -217,4 +217,5 @@ def notify(subject: str, body: str) -> None:
                 number=models.env.phone_number,
             ):
                 return
+    # TODO: Include support for telegram notification
     logger.error("Unable to notify the user.")
