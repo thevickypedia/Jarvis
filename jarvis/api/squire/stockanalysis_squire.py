@@ -38,7 +38,7 @@ def ticker_gatherer(character: str) -> None:
     df = None
     for table in tables:
         # Strip extra spaces
-        cols = [c.strip() for c in table.columns]
+        cols = [col.strip() for col in table.columns if isinstance(col, str)]
         if "Code" in cols and "Name" in cols:
             df = table
             break
