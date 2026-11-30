@@ -1,6 +1,26 @@
 Release Notes
 =============
 
+v9.0.0 (11/29/2026)
+-------------------
+- `f6c594c <https://github.com/thevickypedia/Jarvis/commit/f6c594cb948d0b8b6c4b3e472e2e64e5f6abff18>`_ chore: Release ``v9.0.0``
+- `bd5dc70 <https://github.com/thevickypedia/Jarvis/commit/bd5dc708de2c131bec0c301660f982bbd92b2b3e>`_ perf: Unify model selection for ``OpenAI`` and ``Ollama`` with a single parameter
+- `b28ec98 <https://github.com/thevickypedia/Jarvis/commit/b28ec98c89d895810f6e8dd3f74ce8d6e8f1a143>`_ feat: Support OpenAI integration and simplify existing Ollama setup
+- `be3634c <https://github.com/thevickypedia/Jarvis/commit/be3634c2acdc14b4bd31a47deb19509703f4e7d0>`_ fix: Avoid EOD data gatherer crashing on header columns
+- `3c25123 <https://github.com/thevickypedia/Jarvis/commit/3c25123f314ebef66bad1e7eb77f43f324996357>`_ feat: Replace ``robin-stocks`` with a minimalistic in-house module
+- `7613d5b <https://github.com/thevickypedia/Jarvis/commit/7613d5b4b4df52eea84cd31ec6b6f5cdbc6fce7a>`_ perf: Include an option to run background task as an async function vs dedicated process
+- `3ee4cd1 <https://github.com/thevickypedia/Jarvis/commit/3ee4cd1308482f420d8bb2d1c71818c13104c2d4>`_ perf: Allow proxy server IPs via ``forwarded_allow_ips`` on ``uvicorn`` server config
+- `332c785 <https://github.com/thevickypedia/Jarvis/commit/332c7855d9b9b00506a05a28a779e4fcd0137df2>`_ perf: Remove lookup functions for ngrok public tunneling
+- `9b81f3a <https://github.com/thevickypedia/Jarvis/commit/9b81f3aca174897542286f18bb83b9b1782766fb>`_ ci: Update dependencies.py to include python's semantic version check
+- `b9fe5ab <https://github.com/thevickypedia/Jarvis/commit/b9fe5ab9a0ac254715360796b4df505fff91b91d>`_ refactor: Include an option to support IP address for lights and enforce structured models for smart devices
+- `6acecdb <https://github.com/thevickypedia/Jarvis/commit/6acecdbbb4e124beb9d908341866bca48407abc5>`_ perf: Implement structured models for lights and TV settings
+- `3ed53fb <https://github.com/thevickypedia/Jarvis/commit/3ed53fbeb33ed0331da1235d5f1266d9b9904f0f>`_ chore: Cleanup dead code for vehicle connection
+- `fac60b2 <https://github.com/thevickypedia/Jarvis/commit/fac60b2913404365680e974d2658f8da43eab170>`_ chore: Update dependencies and docstrings
+- `0be3719 <https://github.com/thevickypedia/Jarvis/commit/0be3719295f4b34dd7aafc17b6fa6e4e97b07e59>`_ feat: Make face recognition learning rate and model configurable through env vars
+- `86841a0 <https://github.com/thevickypedia/Jarvis/commit/86841a0c1a2d2fdaa15aa972caca75290ebf9ecd>`_ perf: Create an in-house ``DatabaseConnection`` context manager to handle automatic closure for DB connections
+- `2b01bee <https://github.com/thevickypedia/Jarvis/commit/2b01bee7c4e3c0807b34c4d3c2a5233ef849b5aa>`_ fix: Resolve ``face_recognition`` installation issues and add troubleshooting instructions
+- `9803283 <https://github.com/thevickypedia/Jarvis/commit/980328328c5c03d0946d2503f18df40fcfd4b234>`_ chore: Update release notes for v8.1.0
+
 v8.1.0 (02/22/2026)
 -------------------
 - `a44bda3 <https://github.com/thevickypedia/Jarvis/commit/a44bda3bbf90ff2fb8b8314277531a0eebdf6c49>`_ chore: Release ``v8.1.0``
