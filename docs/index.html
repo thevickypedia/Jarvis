@@ -2747,47 +2747,22 @@
 </dd></dl>
 
 </section>
-<section id="squire-discover-routers">
-<h1>Squire - Discover Routers<a class="headerlink" href="#squire-discover-routers" title="Link to this heading">¶</a></h1>
-</section>
 <section id="module-jarvis.api.squire.scheduler">
 <span id="squire-scheduler"></span><h1>Squire - Scheduler<a class="headerlink" href="#module-jarvis.api.squire.scheduler" title="Link to this heading">¶</a></h1>
 <dl class="py function">
-<dt class="sig sig-object py" id="jarvis.api.squire.scheduler.market_hours">
-<span class="sig-prename descclassname"><span class="pre">jarvis.api.squire.scheduler.</span></span><span class="sig-name descname"><span class="pre">market_hours</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">extended</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#jarvis.api.squire.scheduler.market_hours" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the market hours for each timezone in the US.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>extended</strong> – Boolean flag to use extended hours.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Returns a dictionary of timezone and the market open and close hours.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Dict[str, Dict[str, int]]</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
 <dt class="sig sig-object py" id="jarvis.api.squire.scheduler.rh_cron_schedule">
-<span class="sig-prename descclassname"><span class="pre">jarvis.api.squire.scheduler.</span></span><span class="sig-name descname"><span class="pre">rh_cron_schedule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">extended</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#jarvis.modules.crontab.expression.CronExpression" title="jarvis.modules.crontab.expression.CronExpression"><span class="pre">CronExpression</span></a></span></span><a class="headerlink" href="#jarvis.api.squire.scheduler.rh_cron_schedule" title="Link to this definition">¶</a></dt>
-<dd><p>Creates a cron expression for <code class="docutils literal notranslate"><span class="pre">stock_report.py</span></code>. Determines cron schedule based on current timezone.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>extended</strong> – Boolean flag to use extended hours.</p>
-</dd>
-</dl>
+<span class="sig-prename descclassname"><span class="pre">jarvis.api.squire.scheduler.</span></span><span class="sig-name descname"><span class="pre">rh_cron_schedule</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#jarvis.modules.crontab.expression.CronExpression" title="jarvis.modules.crontab.expression.CronExpression"><span class="pre">CronExpression</span></a></span></span><a class="headerlink" href="#jarvis.api.squire.scheduler.rh_cron_schedule" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a cron expression for <code class="docutils literal notranslate"><span class="pre">stock_report.py</span></code> to run the stock report every hour during the weekdays.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <ul class="simple">
-<li><p>extended: 1 before and after market hours.</p></li>
-<li><p>default(regular): Regular market hours.</p></li>
+<li><p>Starting December 6, 2026; NASDAQ changes(d) the trading schedule from 9-16 ET to 23 hours a day.</p></li>
+<li><p><a class="reference external" href="https://finance.yahoo.com/markets/stocks/articles/nasdaq-confirms-23-hour-trading-090517776.html">https://finance.yahoo.com/markets/stocks/articles/nasdaq-confirms-23-hour-trading-090517776.html</a></p></li>
 </ul>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Crontab expression object running every 30 minutes during market hours based on the current timezone.</p>
+<dd class="field-odd"><p>Crontab expression object running every hour.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference internal" href="#jarvis.modules.crontab.expression.CronExpression" title="jarvis.modules.crontab.expression.CronExpression">CronExpression</a></p>
@@ -5523,9 +5498,36 @@
 <section id="module-jarvis.executors.robinhood">
 <span id="robinhood"></span><h1>Robinhood<a class="headerlink" href="#module-jarvis.executors.robinhood" title="Link to this heading">¶</a></h1>
 <p>Initiates robinhood client to get the portfolio details.</p>
-<dl class="py function">
-<dt class="sig sig-object py" id="jarvis.executors.robinhood.get_stock_info">
-<span class="sig-prename descclassname"><span class="pre">jarvis.executors.robinhood.</span></span><span class="sig-name descname"><span class="pre">get_stock_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ticker</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#jarvis.executors.robinhood.get_stock_info" title="Link to this definition">¶</a></dt>
+<dl class="py class">
+<dt class="sig sig-object py" id="jarvis.executors.robinhood.Robinhood">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">jarvis.executors.robinhood.</span></span><span class="sig-name descname"><span class="pre">Robinhood</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">custom_logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Logger</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#jarvis.executors.robinhood.Robinhood" title="Link to this definition">¶</a></dt>
+<dd><p>Wrapper for Robinhood API interactions.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Robinhood</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="jarvis.executors.robinhood.Robinhood.login_loop">
+<span class="sig-name descname"><span class="pre">login_loop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">RobinhoodClient</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#jarvis.executors.robinhood.Robinhood.login_loop" title="Link to this definition">¶</a></dt>
+<dd><p>Ensures robinhood session is logged in.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p>Creates a <cite>pyrobinhood.RobinhoodClient</cite> client and validates the session.</p></li>
+<li><p>Runs recall option, which tests the existing session with a sample API call during initial launch.</p></li>
+<li><p>If existing session is invalid/expired/near-expiry; then notifies the user and initiates a login flow.</p></li>
+</ul>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pyrobinhood.RobinhoodClient | None
+Returns the <cite>RobinhoodClient</cite> object if session is valid, None otherwise.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="jarvis.executors.robinhood.Robinhood.get_stock_info">
+<span class="sig-name descname"><span class="pre">get_stock_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ticker</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#jarvis.executors.robinhood.Robinhood.get_stock_info" title="Link to this definition">¶</a></dt>
 <dd><p>Get raw stock information from Robinhood for a particular ticker.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -5540,9 +5542,9 @@
 </dl>
 </dd></dl>
 
-<dl class="py function">
-<dt class="sig sig-object py" id="jarvis.executors.robinhood.get_positions">
-<span class="sig-prename descclassname"><span class="pre">jarvis.executors.robinhood.</span></span><span class="sig-name descname"><span class="pre">get_positions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#jarvis.executors.robinhood.get_positions" title="Link to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="jarvis.executors.robinhood.Robinhood.get_positions">
+<span class="sig-name descname"><span class="pre">get_positions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#jarvis.executors.robinhood.Robinhood.get_positions" title="Link to this definition">¶</a></dt>
 <dd><p>Get position information from Robinhood.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -5554,9 +5556,9 @@
 </dl>
 </dd></dl>
 
-<dl class="py function">
-<dt class="sig sig-object py" id="jarvis.executors.robinhood.get_portfolio">
-<span class="sig-prename descclassname"><span class="pre">jarvis.executors.robinhood.</span></span><span class="sig-name descname"><span class="pre">get_portfolio</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#jarvis.executors.robinhood.get_portfolio" title="Link to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="jarvis.executors.robinhood.Robinhood.get_portfolio">
+<span class="sig-name descname"><span class="pre">get_portfolio</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#jarvis.executors.robinhood.Robinhood.get_portfolio" title="Link to this definition">¶</a></dt>
 <dd><p>Gets the information associated with the portfolios profile.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -5568,9 +5570,9 @@
 </dl>
 </dd></dl>
 
-<dl class="py function">
-<dt class="sig sig-object py" id="jarvis.executors.robinhood.get_summary">
-<span class="sig-prename descclassname"><span class="pre">jarvis.executors.robinhood.</span></span><span class="sig-name descname"><span class="pre">get_summary</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#jarvis.executors.robinhood.get_summary" title="Link to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="jarvis.executors.robinhood.Robinhood.get_summary">
+<span class="sig-name descname"><span class="pre">get_summary</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#jarvis.executors.robinhood.Robinhood.get_summary" title="Link to this definition">¶</a></dt>
 <dd><p>Fetches all necessary information about the user’s investment portfolio.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -5580,6 +5582,8 @@
 <dd class="field-even"><p>str</p>
 </dd>
 </dl>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py function">
@@ -10043,22 +10047,8 @@ A <code class="docutils literal notranslate"><span class="pre">&#64;retry</span>
 </pre></div>
 </div>
 <dl class="py function">
-<dt class="sig sig-object py" id="jarvis.modules.utils.util.get_timezone">
-<span class="sig-prename descclassname"><span class="pre">jarvis.modules.utils.util.</span></span><span class="sig-name descname"><span class="pre">get_timezone</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#jarvis.modules.utils.util.get_timezone" title="Link to this definition">¶</a></dt>
-<dd><p>Get local timezone using datetime module.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Returns local timezone abbreviation.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
 <dt class="sig sig-object py" id="jarvis.modules.utils.util.epoch_to_datetime">
-<span class="sig-prename descclassname"><span class="pre">jarvis.modules.utils.util.</span></span><span class="sig-name descname"><span class="pre">epoch_to_datetime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zone</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">timezone</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">datetime</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span></span><a class="headerlink" href="#jarvis.modules.utils.util.epoch_to_datetime" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">jarvis.modules.utils.util.</span></span><span class="sig-name descname"><span class="pre">epoch_to_datetime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zone</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">timezone</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">datetime</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span></span><a class="headerlink" href="#jarvis.modules.utils.util.epoch_to_datetime" title="Link to this definition">¶</a></dt>
 <dd><p>Convert epoch time to datetime.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -11711,7 +11701,10 @@ A <code class="docutils literal notranslate"><span class="pre">&#64;retry</span>
 
 </dd></dl>
 
+<hr class="docutils" />
+<hr class="docutils" />
 </section>
+<hr class="docutils" />
 <section id="module-jarvis.modules.tv.lg">
 <span id="tv-connector"></span><h1>TV Connector<a class="headerlink" href="#module-jarvis.modules.tv.lg" title="Link to this heading">¶</a></h1>
 <p>Module for LG tv operations.</p>
@@ -12779,9 +12772,7 @@ Behavior depends on the current state:</p>
 <li><a class="reference internal" href="#jarvis.api.routers.telegram.telegram_webhook"><code class="docutils literal notranslate"><span class="pre">telegram_webhook()</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#squire-discover-routers">Squire - Discover Routers</a></li>
 <li><a class="reference internal" href="#module-jarvis.api.squire.scheduler">Squire - Scheduler</a><ul>
-<li><a class="reference internal" href="#jarvis.api.squire.scheduler.market_hours"><code class="docutils literal notranslate"><span class="pre">market_hours()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.api.squire.scheduler.rh_cron_schedule"><code class="docutils literal notranslate"><span class="pre">rh_cron_schedule()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.api.squire.scheduler.sm_cron_schedule"><code class="docutils literal notranslate"><span class="pre">sm_cron_schedule()</span></code></a></li>
 </ul>
@@ -13112,10 +13103,14 @@ Behavior depends on the current state:</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#module-jarvis.executors.robinhood">Robinhood</a><ul>
-<li><a class="reference internal" href="#jarvis.executors.robinhood.get_stock_info"><code class="docutils literal notranslate"><span class="pre">get_stock_info()</span></code></a></li>
-<li><a class="reference internal" href="#jarvis.executors.robinhood.get_positions"><code class="docutils literal notranslate"><span class="pre">get_positions()</span></code></a></li>
-<li><a class="reference internal" href="#jarvis.executors.robinhood.get_portfolio"><code class="docutils literal notranslate"><span class="pre">get_portfolio()</span></code></a></li>
-<li><a class="reference internal" href="#jarvis.executors.robinhood.get_summary"><code class="docutils literal notranslate"><span class="pre">get_summary()</span></code></a></li>
+<li><a class="reference internal" href="#jarvis.executors.robinhood.Robinhood"><code class="docutils literal notranslate"><span class="pre">Robinhood</span></code></a><ul>
+<li><a class="reference internal" href="#jarvis.executors.robinhood.Robinhood.login_loop"><code class="docutils literal notranslate"><span class="pre">Robinhood.login_loop()</span></code></a></li>
+<li><a class="reference internal" href="#jarvis.executors.robinhood.Robinhood.get_stock_info"><code class="docutils literal notranslate"><span class="pre">Robinhood.get_stock_info()</span></code></a></li>
+<li><a class="reference internal" href="#jarvis.executors.robinhood.Robinhood.get_positions"><code class="docutils literal notranslate"><span class="pre">Robinhood.get_positions()</span></code></a></li>
+<li><a class="reference internal" href="#jarvis.executors.robinhood.Robinhood.get_portfolio"><code class="docutils literal notranslate"><span class="pre">Robinhood.get_portfolio()</span></code></a></li>
+<li><a class="reference internal" href="#jarvis.executors.robinhood.Robinhood.get_summary"><code class="docutils literal notranslate"><span class="pre">Robinhood.get_summary()</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#jarvis.executors.robinhood.robinhood"><code class="docutils literal notranslate"><span class="pre">robinhood()</span></code></a></li>
 </ul>
 </li>
@@ -13771,7 +13766,6 @@ Behavior depends on the current state:</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#module-jarvis.modules.utils.util">Utilities</a><ul>
-<li><a class="reference internal" href="#jarvis.modules.utils.util.get_timezone"><code class="docutils literal notranslate"><span class="pre">get_timezone()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.utils.util.epoch_to_datetime"><code class="docutils literal notranslate"><span class="pre">epoch_to_datetime()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.utils.util.miles_to_kms"><code class="docutils literal notranslate"><span class="pre">miles_to_kms()</span></code></a></li>
 <li><a class="reference internal" href="#jarvis.modules.utils.util.kms_to_miles"><code class="docutils literal notranslate"><span class="pre">kms_to_miles()</span></code></a></li>

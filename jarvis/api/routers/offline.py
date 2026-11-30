@@ -169,9 +169,9 @@ async def offline_communicator_api(request: Request, input_data: modals.OfflineC
                 f"{models.env.title}!",
                 input_data=input_data,
             )
-    ollama_timeout_backed = models.env.ollama_timeout
+    gpt_timeout_backed = models.env.gpt_timeout
     # Set to a max timeout of 1 minute to allow longer text conversations
-    models.env.ollama_timeout = 60
+    models.env.gpt_timeout = 60
     try:
         response = offline.communicator(command=command)
     except Exception as error:
@@ -179,7 +179,7 @@ async def offline_communicator_api(request: Request, input_data: modals.OfflineC
         logger.error(traceback.format_exc())
         response = error.__str__()
     logger.info("Response: %s", response)
-    models.env.ollama_timeout = ollama_timeout_backed
+    models.env.gpt_timeout = gpt_timeout_backed
     if os.path.isfile(response) and response.endswith(".jpg"):
         logger.info("Response received as a file.")
         Thread(

@@ -13,6 +13,7 @@ import platform
 import re
 import socket
 import sys
+import warnings
 from datetime import datetime
 from ipaddress import IPv4Address
 from multiprocessing import current_process
@@ -253,12 +254,19 @@ class EnvConfig(BaseSettings):
     maps_apikey: str | None = None
     news_apikey: str | None = None
 
+    # TODO: Unify model config for openai and ollama
     # Ollama model config
-    ollama_base_model: str = "phi4-mini"
-    ollama_custom_model: str = "jarvis-phi4"
+    ollama_model: str = "phi4-mini"
     ollama_server: HttpUrl | None = None
-    ollama_timeout: int = Field(5, le=30, ge=1)
-    ollama_reuse_threshold: float | None = Field(0.0, le=0.9, ge=0.0)
+
+    openai_server: HttpUrl | None = None
+    # Router automatically selects the best available free model
+    openai_model: str = "auto"
+    openai_apikey: str | None = None
+
+    # Common transfer config
+    gpt_timeout: int = Field(30, le=60, ge=5)
+    gpt_reuse_threshold: float | None = Field(0.0, le=0.9, ge=0.0)
 
     # Communication config
     gmail_user: EmailStr | None = None
@@ -314,7 +322,7 @@ class EnvConfig(BaseSettings):
     listener_timeout: PositiveFloat | PositiveInt = 3
     listener_phrase_limit: PositiveFloat | PositiveInt = 5
     listener_spectrum_key: str | None = None
-    listener_widget: bool = True
+    listener_widget: bool = False
     recognizer_confidence: float | PositiveInt = Field(0, le=1, ge=0)
 
     # Telegram config
@@ -485,9 +493,16 @@ def env_vault_loader() -> EnvConfig | None:
 
     import vaultapi_client
 
-    env_vars = vaultapi_client.VaultAPIClient().get_table(
-        table_name=env_file.get_env(["vault_table_name", "table_name"], "jarvis")
-    )
+    for _ in range(3):
+        try:
+            env_vars = vaultapi_client.VaultAPIClient().get_table(
+                table_name=env_file.get_env(["vault_table_name", "table_name"], "jarvis")
+            )
+            break
+        except vaultapi_client.exceptions.VaultAPIError as warn_msg:
+            warnings.warn(warn_msg)
+    else:
+        return EnvConfig()
 
     # Load all secrets as env vars
     for key, value in env_vars.items():

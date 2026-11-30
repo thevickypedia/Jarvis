@@ -291,13 +291,6 @@ Routers - TelegramAPI
    :members:
    :undoc-members:
 
-Squire - Discover Routers
-=========================
-
-.. automodule:: jarvis.api.squire.discover
-   :members:
-   :undoc-members:
-
 Squire - Scheduler
 ==================
 
@@ -1148,6 +1141,24 @@ Transformer
 ===========
 
 .. automodule:: jarvis.modules.transformer.gpt
+   :members:
+   :undoc-members:
+
+====
+
+.. automodule:: jarvis.modules.transformer.init
+   :members:
+   :undoc-members:
+
+====
+
+.. automodule:: jarvis.modules.transformer.ollama_mod
+   :members:
+   :undoc-members:
+
+====
+
+.. automodule:: jarvis.modules.transformer.openai_mod
    :members:
    :undoc-members:
 

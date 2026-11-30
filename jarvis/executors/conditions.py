@@ -16,7 +16,7 @@ from jarvis.modules.audio import speaker
 from jarvis.modules.conditions import keywords
 from jarvis.modules.logger import logger
 from jarvis.modules.models import enums, models
-from jarvis.modules.transformer import gpt
+from jarvis.modules.transformer import gpt, init
 from jarvis.modules.utils import shared, support
 
 
@@ -119,8 +119,8 @@ def conditions(phrase: str) -> None:
     Thread(target=support.unrecognized_dumper, args=[{"CONDITIONS": phrase}]).start()
     if not unconditional.google_maps(query=phrase):
         if gpt.instance:
-            gpt.instance.query(phrase=phrase)
-        elif response := gpt.existing_response(request=phrase):
+            gpt.query(phrase=phrase)
+        elif response := init.existing_response(request=phrase):
             speaker.speak(text=response)
         else:
             static_responses.un_processable()
