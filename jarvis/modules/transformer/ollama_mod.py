@@ -33,8 +33,26 @@ class Ollama:
     def __init__(self):
         """Instantiates the Ollama client."""
         self.client = ollama.Client(host=str(models.env.ollama_server))
+        self._pick_model()
+
+    def _pick_model(self) -> None:
+        """Picks a model for the session.
+
+        See Also:
+            If ``GPT_MODEL`` is set to "auto", the first available model in Ollama library is chosen.
+
+        Returns:
+            str:
+            Returns the model name.
+        """
+        if models.env.gpt_model != "auto":
+            return
         try:
-            self.client.list()
+            if ollama_models := self.client.list().models:
+                if default_model := ollama_models[0].model:
+                    models.env.gpt_model = default_model
+                    return
+            raise ValueError("No models available")
         except Exception as error:
             logger.error(error)
             raise ValueError(error.__str__())
@@ -50,7 +68,7 @@ class Ollama:
             Response string from the model.
         """
         generated = self.client.generate(
-            model=models.env.ollama_model,
+            model=models.env.gpt_model,
             prompt=phrase,
             system=init.SYSTEM_MESSAGE,
             options=ollama.Options(temperature=0.6, top_p=0.85, num_predict=100, repeat_penalty=1.05, num_ctx=2048),

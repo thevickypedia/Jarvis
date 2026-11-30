@@ -41,20 +41,18 @@ def query(phrase: str) -> None:
         logger.info("GPT: Rendering response from existing results.")
         speaker.speak(text=response)
         return
-    logger.debug("GPT: Generating response from: %s", models.env.ollama_model)
+    logger.debug("GPT: Generating response from: %s", models.env.gpt_model)
     try:
         start_time = time.time()
-        if instance and isinstance(instance, ollama_mod.Ollama):
-            model = models.env.ollama_model
+        if instance and isinstance(instance, openai_mod.OpenAI):
             process = ThreadPool(processes=1).apply_async(instance.generator, args=(phrase,))
-        elif instance and isinstance(instance, openai_mod.OpenAI):
-            model = models.env.openai_model
+        elif instance and isinstance(instance, ollama_mod.Ollama):
             process = ThreadPool(processes=1).apply_async(instance.generator, args=(phrase,))
         else:
             raise Exception(f"GPT instance is either invalid or null - {instance}")
         model_response = process.get(models.env.gpt_timeout)
         token_gen = support.time_converter(time.time() - start_time)
-        logger.info("GPT: Finished generating response from: %s in %s", model, token_gen)
+        logger.info("GPT: Finished generating response from %s in %s", models.env.gpt_model, token_gen)
     except Exception as error:
         logger.error("%s - %s", type(error), error)
         static_responses.un_processable()

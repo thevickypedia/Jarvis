@@ -41,7 +41,7 @@ class OpenAI:
             Response string from the model.
         """
         response = self.client.chat.completions.create(
-            model=models.env.openai_model,
+            model=models.env.gpt_model,
             messages=[
                 ChatCompletionSystemMessageParam(role="system", content=init.SYSTEM_MESSAGE),
                 ChatCompletionUserMessageParam(role="user", content=phrase),

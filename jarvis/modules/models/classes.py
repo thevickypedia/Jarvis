@@ -254,17 +254,17 @@ class EnvConfig(BaseSettings):
     maps_apikey: str | None = None
     news_apikey: str | None = None
 
-    # TODO: Unify model config for openai and ollama
-    # Ollama model config
-    ollama_model: str = "phi4-mini"
+    # Ollama config
     ollama_server: HttpUrl | None = None
-
+    # OpenAI config
     openai_server: HttpUrl | None = None
-    # Router automatically selects the best available free model
-    openai_model: str = "auto"
+    # If both servers are present, OpenAI is chosen
     openai_apikey: str | None = None
 
-    # Common transfer config
+    # Common transformer config
+    # OpenAI automatically uses the best model for the task
+    # Ollama uses the first available model in the 'ollama list' output
+    gpt_model: str = "auto"
     gpt_timeout: int = Field(30, le=60, ge=5)
     gpt_reuse_threshold: float | None = Field(0.0, le=0.9, ge=0.0)
 
