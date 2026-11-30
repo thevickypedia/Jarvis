@@ -3,7 +3,7 @@ import sys
 from multiprocessing import current_process
 from typing import Callable
 
-version = "8.1.0"
+version = "9.0.0"
 
 
 def __preflight_check__() -> Callable:
