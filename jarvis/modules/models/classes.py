@@ -265,6 +265,7 @@ class EnvConfig(BaseSettings):
     offline_port: PositiveInt = 4483
     offline_pass: str = "OfflineComm"
     workers: PositiveInt = 1
+    reuse_jarvis_api: bool = False
 
     # Calendar events and meetings config
     event_app: enums.EventApp | None = None

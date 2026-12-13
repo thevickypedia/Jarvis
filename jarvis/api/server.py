@@ -24,14 +24,17 @@ def jarvis_api() -> None:
     if port_handler.is_port_in_use(port=models.env.offline_port):
         logger.info("%d is currently in use.", models.env.offline_port)
 
-        try:
-            res = requests.get(url=url, timeout=1)
-            if res.ok:
-                logger.info("'%s' is accessible.", url)
-                return
-            raise requests.ConnectionError
-        except EgressErrors:
-            logger.error("Unable to connect to existing uvicorn server.")
+        if models.env.reuse_jarvis_api:
+            try:
+                res = requests.get(url=url, timeout=1)
+                if res.ok:
+                    logger.info("'%s' is accessible, re-using existing API process.", url)
+                    return
+                raise requests.ConnectionError
+            except EgressErrors:
+                logger.error("Unable to connect to existing uvicorn server.")
+        else:
+            logger.info("Re-use API flag set to false; attempting to terminate.")
 
         # This might terminate Jarvis
         if not port_handler.kill_port_pid(port=models.env.offline_port):
