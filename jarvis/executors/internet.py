@@ -1,5 +1,6 @@
 import ipaddress
 import json
+import os.path
 import re
 import socket
 import subprocess
@@ -172,11 +173,17 @@ def get_connection_info(target: str = "SSID") -> str | None:
     """
     try:
         if models.settings.os == enums.SupportedPlatforms.macOS:
+            airport_options = (
+                "/System/Library/PrivateFrameworks/Apple80211.framework/Versions/Current/Resources/airport",
+                "/System/Library/PrivateFrameworks/Apple80211.framework/Versions/Current/Resources/airportd.sb",
+            )
+            for airport in airport_options:
+                if os.path.isfile(airport):
+                    break
+            else:
+                raise FileNotFoundError("Neither airport options were found!")
             process = subprocess.Popen(
-                [
-                    "/System/Library/PrivateFrameworks/Apple80211.framework/Versions/Current/Resources/airport",
-                    "-I",
-                ],
+                [airport, "-I"],
                 stdout=subprocess.PIPE,
             )
         elif models.settings.os == enums.SupportedPlatforms.windows:
@@ -187,6 +194,7 @@ def get_connection_info(target: str = "SSID") -> str | None:
         subprocess.CalledProcessError,
         subprocess.SubprocessError,
         FileNotFoundError,
+        PermissionError,
     ) as error:
         if isinstance(error, subprocess.CalledProcessError):
             result = error.output.decode(encoding="UTF-8").strip()
