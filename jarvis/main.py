@@ -1,5 +1,6 @@
 import string
 import struct
+import threading
 import time
 import traceback
 from typing import Dict, List
@@ -153,14 +154,21 @@ class Activator:
                     restart_checker()
                     if flag := support.check_stop():
                         logger.info("Stopper condition is set to %s by %s", flag[0], flag[1])
-                        self.stop()
+                        timer = threading.Timer(interval=2, function=self.stop)
+                        timer.start()
+                        timer.join(timeout=2)
                         controls.terminator()
                 except Exception as error:
-                    logger.warning(error)
+                    logger.exception(error)
         except StopSignal:
             controls.exit_process()
             self.audio_stream = None
-            self.stop()
+            try:
+                timer = threading.Timer(interval=2, function=self.stop)
+                timer.start()
+                timer.join(timeout=2)
+            except Exception as error:
+                logger.exception(error)
             controls.terminator()
 
     def stop(self) -> None:
