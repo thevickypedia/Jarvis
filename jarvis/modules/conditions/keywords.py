@@ -123,7 +123,6 @@ def keyword_mapping() -> OrderedDict[str, List[str]]:
             "delete all my alarms",
         ],
         set_alarm=["alarm", "alarms", "wake me", "timer"],
-        google_home=["google home", "googlehome"],
         reminder=["remind", "reminder", "reminders"],
         distance=["far", "distance", "miles", "kilometers", "mile", "kilometer"],
         locate_places=[

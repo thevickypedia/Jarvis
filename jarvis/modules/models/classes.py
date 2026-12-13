@@ -5,7 +5,6 @@
 
 """
 
-import getpass
 import json
 import os
 import pathlib
@@ -13,6 +12,7 @@ import platform
 import re
 import socket
 import sys
+import time
 import warnings
 from datetime import datetime
 from ipaddress import IPv4Address
@@ -183,21 +183,6 @@ class EnvConfig(BaseSettings):
 
     >>> EnvConfig
 
-    Attributes:
-        distance_unit: Unit in which speed/distance should be measured. Defaults to `miles`
-        temperature_unit: Unit in which temperature should be measured. Defaults to `fahrenheit`
-        home: Home directory path.
-        volume: Default volume for the Jarivs' voice. - Defaults to `50`
-        root_user: Current username.
-        root_password: System password to run `sudo` commands on `Linux` machines.
-        voice_name: Name of the voice supported by the OperatingSystem. Defaults to the author's favorite.
-        speech_rate: Speed/rate at which the text should be spoken. Defaults to the value from `py3-tts` module.
-            To add more voices:
-                macOS:
-                    System Preferences → Accessibility → Spoken Content → System voice → Manage Voices...
-                Windows:
-                    Settings → Time & Language → Speech → Manage voices → Add voices
-        camera_index: Camera index that has to be used. Run camera.py to get the index value of each camera.
     """
 
     # Custom units
@@ -205,9 +190,7 @@ class EnvConfig(BaseSettings):
     temperature_unit: enums.TemperatureUnits | None = None
 
     # System config
-    home: DirectoryPath = os.path.expanduser("~")
     volume: PositiveInt = Field(50, le=100, ge=1)
-    root_user: str = getpass.getuser()
     root_password: str | None = Field(None, validation_alias=AliasChoices("root_password", "password"))
 
     # Built-in speaker config
@@ -409,7 +392,7 @@ class EnvConfig(BaseSettings):
         return [value]
 
     @field_validator("proxy_servers", mode="after", check_fields=True)
-    def validate_proxy_servers(cls, value: IPv4Address | List[IPv4Address]) -> List[HttpUrl]:
+    def validate_proxy_servers(cls, value: IPv4Address | List[IPv4Address]) -> List[IPv4Address]:
         """Validate proxy servers."""
         if isinstance(value, list):
             return value
@@ -496,11 +479,12 @@ def env_vault_loader() -> EnvConfig | None:
     for _ in range(3):
         try:
             env_vars = vaultapi_client.VaultAPIClient().get_table(
-                table_name=env_file.get_env(["vault_table_name", "table_name"], "jarvis")
+                table_name=env_file.get_env(["vault_table_name", "table_name"]) or "jarvis"
             )
             break
         except vaultapi_client.exceptions.VaultAPIError as warn_msg:
-            warnings.warn(warn_msg)
+            warnings.warn(str(warn_msg))
+            time.sleep(1)
     else:
         return EnvConfig()
 
